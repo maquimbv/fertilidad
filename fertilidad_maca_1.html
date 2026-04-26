@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proceso de Fertilidad · Maca Nieva</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --lila:#c084fc;--lila-light:#e9d5ff;--lila-pale:#faf5ff;--lila-deep:#9333ea;
+  --rosa:#f9a8d4;--rosa-light:#fce7f3;--rosa-pale:#fdf2f8;--rosa-deep:#ec4899;
+  --mint:#6ee7b7;--text:#1e0a2e;--text2:rgba(30,10,46,0.6);--text3:rgba(30,10,46,0.35);
+  --border:rgba(192,132,252,0.2);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Manrope',sans-serif;background:#fdf8ff;color:var(--text);overflow-x:hidden;-webkit-font-smoothing:antialiased;min-height:100vh}
+.bg-gradient{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.bg-blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.25}
+.bg1{width:600px;height:600px;background:radial-gradient(circle,#e9d5ff,transparent 70%);top:-100px;left:-100px}
+.bg2{width:500px;height:500px;background:radial-gradient(circle,#fce7f3,transparent 70%);top:100px;right:-80px}
+.bg3{width:400px;height:400px;background:radial-gradient(circle,#fde8f0,transparent 70%);bottom:200px;left:20%}
+.bg4{width:350px;height:350px;background:radial-gradient(circle,#ddd6fe,transparent 70%);bottom:-50px;right:15%}
+.page{position:relative;z-index:1}
+
+/* HERO */
+.hero{padding:3.5rem 0 2.5rem;overflow:hidden}
+.hero-inner{max-width:900px;margin:0 auto;padding:0 1.5rem}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(192,132,252,0.12);border:1px solid rgba(192,132,252,0.3);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:100px;padding:5px 14px;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--lila-deep);margin-bottom:1.25rem}
+.hero-dot{width:5px;height:5px;border-radius:50%;background:var(--lila-deep)}
+.hero-name{font-size:clamp(40px,6.5vw,68px);font-weight:800;line-height:1.0;letter-spacing:-.04em;margin-bottom:.35rem;background:linear-gradient(135deg,#7c3aed 0%,#ec4899 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-title{font-size:14px;font-weight:400;color:var(--text2);margin-bottom:1.75rem}
+.hero-pills{display:flex;gap:8px;flex-wrap:wrap}
+.hpill{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:100px;font-size:11px;font-weight:600;letter-spacing:.03em;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);white-space:nowrap}
+.hp-lila{background:rgba(192,132,252,0.15);border:1px solid rgba(192,132,252,0.35);color:var(--lila-deep)}
+.hp-rosa{background:rgba(249,168,212,0.2);border:1px solid rgba(236,72,153,0.25);color:#be185d}
+.hp-mint{background:rgba(110,231,183,0.15);border:1px solid rgba(110,231,183,0.35);color:#065f46}
+
+/* PROXIMA CONSULTA */
+.proxima{margin-top:1.25rem;background:linear-gradient(135deg,rgba(192,132,252,0.15),rgba(249,168,212,0.15));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1.5px solid rgba(192,132,252,0.3);border-radius:16px;padding:1rem 1.25rem;display:flex;gap:12px;align-items:flex-start}
+.proxima-icon{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,rgba(192,132,252,0.2),rgba(249,168,212,0.2));border:1px solid rgba(192,132,252,0.3);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.proxima-tag{font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(147,51,234,0.6);margin-bottom:3px}
+.proxima-date{font-size:15px;font-weight:700;color:var(--text);letter-spacing:-.02em;margin-bottom:2px}
+.proxima-doc{font-size:12px;font-weight:600;color:var(--lila-deep);margin-bottom:3px}
+.proxima-detail{font-size:12px;font-weight:400;color:var(--text2);line-height:1.5}
+
+/* TABS */
+.tabs-wrap{max-width:900px;margin:0 auto;padding:0 1.5rem}
+.tabs{display:flex;gap:3px;background:rgba(255,255,255,0.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(192,132,252,0.2);border-radius:14px;padding:4px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{display:flex;align-items:center;gap:6px;font-family:'Manrope',sans-serif;font-size:11px;font-weight:600;padding:8px 13px;border-radius:10px;border:none;background:transparent;color:var(--text2);cursor:pointer;white-space:nowrap;transition:all .2s;letter-spacing:.04em;flex-shrink:0}
+.tab.on{background:linear-gradient(135deg,rgba(192,132,252,0.2),rgba(249,168,212,0.2));border:1px solid rgba(192,132,252,0.3);color:var(--lila-deep)}
+.tab:hover:not(.on){background:rgba(192,132,252,0.08);color:var(--text)}
+.tab svg{width:12px;height:12px;flex-shrink:0}
+.panel{display:none}.panel.on{display:block}
+.content{max-width:900px;margin:1.25rem auto;padding:0 1.5rem}
+
+/* SECTION CARD */
+.section-card{background:rgba(255,255,255,0.65);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(192,132,252,0.18);border-radius:20px;padding:1.5rem;position:relative;overflow:hidden}
+.section-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#c084fc,#f9a8d4,#c084fc)}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,#c084fc,#f9a8d4,transparent)}
+.t-item{position:relative;margin-bottom:.75rem;background:rgba(255,255,255,0.75);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(192,132,252,0.15);border-radius:16px;padding:1rem;transition:all .2s}
+.t-item:hover{border-color:rgba(192,132,252,0.35);box-shadow:0 4px 20px rgba(192,132,252,0.1)}
+.t-item.menstrua{background:rgba(253,242,248,0.8);border-color:rgba(249,168,212,0.3)}
+.t-item.alan-item{background:rgba(245,243,255,0.8);border-color:rgba(167,139,250,0.25)}
+.t-dot{position:absolute;left:-2rem;top:1.1rem;width:14px;height:14px;border-radius:50%;border:2px solid #c084fc;background:#fdf8ff;flex-shrink:0}
+.t-dot.done{background:#c084fc;border-color:#c084fc}
+.t-dot.todo{background:#fff;border-color:#f9a8d4}
+.t-dot.mens{background:#f9a8d4;border-color:#ec4899}
+.t-header{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.t-date{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);flex-shrink:0;margin-top:2px}
+.t-title{font-size:14.5px;font-weight:700;color:var(--text);letter-spacing:-.02em;flex:1}
+.t-item.menstrua .t-title{color:#9d174d}
+.t-status{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 9px;border-radius:100px;border:1px solid;flex-shrink:0}
+.s-done{background:rgba(110,231,183,0.15);color:#065f46;border-color:rgba(110,231,183,0.4)}
+.s-todo{background:rgba(249,168,212,0.15);color:#be185d;border-color:rgba(249,168,212,0.4)}
+.s-mens{background:rgba(249,168,212,0.2);color:#9d174d;border-color:rgba(249,168,212,0.5)}
+.t-obs{font-size:11.5px;color:var(--text2);line-height:1.5;margin-top:4px}
+.t-req{font-size:11px;color:var(--text3);font-style:italic;margin-top:2px}
+.t-links{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.pdf-link{display:inline-flex;align-items:center;gap:5px;background:rgba(192,132,252,0.1);border:1px solid rgba(192,132,252,0.25);border-radius:100px;padding:4px 11px;font-size:10.5px;font-weight:600;color:var(--lila-deep);text-decoration:none;transition:all .15s}
+.pdf-link:hover{background:rgba(192,132,252,0.2)}
+.pdf-link svg{width:11px;height:11px;flex-shrink:0}
+
+/* SUPLEMENTOS */
+.supgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.sup-card{background:rgba(255,255,255,0.75);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(192,132,252,0.15);border-radius:16px;padding:1rem;transition:all .2s}
+.sup-card:hover{border-color:rgba(192,132,252,0.3);transform:translateY(-1px)}
+.sup-icon{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,rgba(192,132,252,0.15),rgba(249,168,212,0.15));border:1px solid rgba(192,132,252,0.2);display:flex;align-items:center;justify-content:center;margin-bottom:8px;font-size:16px}
+.sup-name{font-size:13px;font-weight:700;color:var(--text);margin-bottom:2px;letter-spacing:-.01em}
+.sup-detail{font-size:11px;color:var(--text2);line-height:1.5}
+
+/* SECTION DIVIDER */
+.sdiv{font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;margin-bottom:.875rem;display:flex;align-items:center;gap:8px;color:rgba(147,51,234,0.5)}
+.sdiv-line{flex:1;height:1px;background:linear-gradient(to right,rgba(192,132,252,0.3),transparent)}
+
+/* CONSULTAS */
+.cons-item{background:rgba(255,255,255,0.75);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(192,132,252,0.15);border-radius:16px;padding:1rem;margin-bottom:.625rem;transition:all .2s}
+.cons-item:hover{border-color:rgba(192,132,252,0.3)}
+.cons-name{font-size:14px;font-weight:700;color:var(--text);letter-spacing:-.02em}
+.cons-doc{font-size:11px;color:var(--lila-deep);font-weight:600}
+.cons-obs{font-size:11.5px;color:var(--text2);line-height:1.5;margin-top:4px}
+
+/* CICLOS */
+.ciclos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.ciclo-card{background:rgba(253,242,248,0.7);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(249,168,212,0.3);border-radius:14px;padding:.875rem;text-align:center;transition:all .2s}
+.ciclo-card:hover{border-color:rgba(236,72,153,0.3);transform:translateY(-1px)}
+.ciclo-date{font-size:13px;font-weight:700;color:#9d174d;letter-spacing:-.01em}
+.ciclo-label{font-size:9.5px;font-weight:500;color:rgba(157,23,77,0.6);margin-top:2px}
+.ciclo-note{font-size:10px;color:#be185d;font-style:italic;margin-top:4px;line-height:1.4}
+
+.footer{text-align:center;padding:2rem 1.5rem;margin-top:2rem;border-top:1px solid rgba(192,132,252,0.15);font-size:11px;font-weight:500;letter-spacing:.05em;color:var(--text3)}
+.footer strong{color:var(--lila-deep);font-weight:700}
+
+@media(max-width:480px){
+  .hero-name{font-size:36px}
+  .hpill{font-size:10px;padding:5px 11px}
+  .supgrid{grid-template-columns:repeat(2,1fr)}
+  .ciclos-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div class="bg-gradient">
+  <div class="bg-blob bg1"></div><div class="bg-blob bg2"></div>
+  <div class="bg-blob bg3"></div><div class="bg-blob bg4"></div>
+</div>
+<div class="page">
+
+<div class="hero"><div class="hero-inner">
+  <div class="hero-eyebrow"><div class="hero-dot"></div>Proceso de Fertilidad</div>
+  <div class="hero-name">Maca Nieva</div>
+  <div class="hero-title">Registro completo · seguimiento médico · Dra. Soledad Sempertegui</div>
+  <div class="hero-pills">
+    <span class="hpill hp-lila">Búsqueda activa de embarazo</span>
+    <span class="hpill hp-rosa">Baja reserva ovárica</span>
+    <span class="hpill hp-mint">En tratamiento desde 2025</span>
+  </div>
+  <div class="proxima">
+    <div class="proxima-icon">
+      <svg width="18" height="18" viewBox="0 0 256 256" fill="#9333ea"><path d="M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Zm-96-88a8,8,0,0,1,0,16H96a8,8,0,0,1,0-16Zm64,0a8,8,0,0,1,0,16H160a8,8,0,0,1,0-16Zm-64,40a8,8,0,0,1,0,16H96a8,8,0,0,1,0-16Zm64,0a8,8,0,0,1,0,16H160a8,8,0,0,1,0-16Z"/></svg>
+    </div>
+    <div>
+      <div class="proxima-tag">Próxima consulta</div>
+      <div class="proxima-date">Lunes 27 de abril · 17:30 hs</div>
+      <div class="proxima-doc">Dra. Soledad Sempertegui</div>
+      <div class="proxima-detail">Ecografía para evaluar si está ovulando</div>
+    </div>
+  </div>
+</div></div>
+
+<div class="tabs-wrap"><div class="tabs">
+  <button class="tab on" onclick="sw('estudios',this)">
+    <svg viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Z"/></svg>Mis estudios
+  </button>
+  <button class="tab" onclick="sw('alan',this)">
+    <svg viewBox="0 0 256 256" fill="currentColor"><path d="M230.93,220a8,8,0,0,1-6.93,4H32a8,8,0,0,1-6.92-12l99-171.52a8,8,0,0,1,13.86,0l99,171.52A8,8,0,0,1,230.93,220Z"/></svg>Alan
+  </button>
+  <button class="tab" onclick="sw('ciclos',this)">
+    <svg viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z"/></svg>Ciclos
+  </button>
+  <button class="tab" onclick="sw('suplementos',this)">
+    <svg viewBox="0 0 256 256" fill="currentColor"><path d="M221.69,199.77,160,96.92V40h8a8,8,0,0,0,0-16H88a8,8,0,0,0,0,16h8V96.92L34.31,199.77A16,16,0,0,0,48,224H208a16,16,0,0,0,13.72-24.23Z"/></svg>Suplementos
+  </button>
+  <button class="tab" onclick="sw('consultas',this)">
+    <svg viewBox="0 0 256 256" fill="currentColor"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a16,16,0,1,1,16,16A16,16,0,0,1,112,84Z"/></svg>Otras consultas
+  </button>
+</div></div>
+
+<div class="content">
+
+<!-- MIS ESTUDIOS — más nuevo arriba -->
+<div class="panel on" id="p-estudios">
+<div class="section-card">
+  <div class="sdiv">Timeline de estudios · más reciente primero<div class="sdiv-line"></div></div>
+  <div class="timeline">
+
+    <div class="t-item">
+      <div class="t-dot done"></div>
+      <div class="t-header"><span class="t-date">20/04/2026</span><span class="t-title">Cariotipo Maca</span><span class="t-status s-done">Realizado</span></div>
+      <div class="t-obs">Resultado en 45 días hábiles</div>
+    </div>
+
+    <div class="t-item">
+      <div class="t-dot done"></div>
+      <div class="t-header"><span class="t-date">20/04/2026</span><span class="t-title">Análisis de Sangre — LH · FSH · Estradiol</span><span class="t-status s-done">Realizado</span></div>
+      <div class="t-req">Sin requisitos</div>
+      <div class="t-links">
+        <a class="pdf-link" href="https://drive.google.com/file/d/15ZV0k3IibswpTO2SJA6Uin8s4GS4_iOA/view?usp=sharing" target="_blank"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Z"/></svg>Ver PDF</a>
+      </div>
+    </div>
+
+    <div class="t-item menstrua">
+      <div class="t-dot mens"></div>
+      <div class="t-header"><span class="t-date">16/04/2026</span><span class="t-title">Menstruación</span><span class="t-status s-mens">Ciclo</span></div>
+    </div>
+
+    <div class="t-item">
+      <div class="t-dot todo"></div>
+      <div class="t-header"><span class="t-date">Pendiente</span><span class="t-title">HPV</span><span class="t-status s-todo">Por hacer</span></div>
+      <div class="t-req">Sin relaciones 72hs / sin eco</div>
+    </div>
+
+    <div class="t-item">
+      <div class="t-dot done"></div>
+      <div class="t-header"><span class="t-date">25/03/2026</span><span class="t-title">Azitromicina (con Alan)</span><span class="t-status s-done">Realizado</span></div>
+      <div class="t-obs">Con Alan empezamos a tomar el antibiótico por bacteria detectada</div>
+    </div>
+
+    <div class="t-item">
+      <div class="t-dot done"></div>
+      <div class="t-header"><span class="t-date">23/03/2026</span><span class="t-title">Análisis de Sangre</span><span class="t-status s-done">Realizado</span></div>
+      <div class="t-req">2 al 5to día del ciclo</div>
+      <div class="t-obs">Baja Vitamina D</div>
+      <div class="t-links">
+        <a class="pdf-link" href="https://drive.google.com/file/d/1UgfNs67ASkAGEHO0S-tAbQBysEKSKfw5/view?usp=sharing" target="_blank"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Z"/></svg>Ver PDF</a>
+      </div>
+    </div>
+
+    <div class="t-item">
+      <div class="t-dot done"></div>
+      <div class="t-header"><span class="t-date">20/03/2026</span><span class="t-title">Conteo Folicular</span><span class="t-status s-done">Realizado</span></div>
+      <div class="t-req">2 al 5to día del ciclo</div>
+      <div class="t-links">
+        <a class="pdf-link" href="https://drive.google.com/file/d/1hlofExqn5CH1Oadqhi_8R5-p9usXDBKT/view?usp=sharing" target="_blank"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Z"/></svg>Ver PDF</a>
+      </div>
+    </div>
+
+    <div class="t-item menstrua">
+      <div class="t-dot mens"></div>
+      <div class="t-header"><span class="t-date">19/03/2026</span><span class="t-title">Menstruación</span><span class="t-status s-mens">Ciclo</span></div>
+    </div>
+
+    <div class="t-item">
+      <div class="t-dot done"></div>
+      <div class="t-header"><span class="t-date">15/03/2026</span><span class="t-title">Mamografía</span><span class="t-status s-done">Realizado</span></div>
+      <div class="t-req">Sin desodorante</div>
+      <div class="t-links">
+        <a class="pdf-link" href="https://drive.google.com/file/d/1d7qKdLO56N2aa6YDS-rP2TtfqPyF0zKE/view?usp=sharing" target="_blank"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Z"/></svg>Ver PDF</a>
+      </div>
+    </div>
+
+    <div class="t-item">
+      <div class="t-dot done"></div>
+      <div class="t-header"><span class="t-date">14/03/2026</span><span class="t-title">Eco Mamaria</span><span class="t-status s-done">Realizado</span></div>
+      <div class="t-req">Fuera del ciclo</div>
+      <div class="t-links">
+        <a class="pdf-link" href="https://drive.google.com/file/d/1d7qKdLO56N2aa6YDS-rP2TtfqPyF0zKE/view?usp=sharing" target="_blank"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Z"/></svg>Ver PDF</a>
+      </div>
+    </div>
+
+    <div class="t-item">
+      <div class="t-dot done"></div>
+      <div class="t-header"><span class="t-date">13/03/2026</span><span class="t-title">Eco Transvaginal</span><span class="t-status s-done">Realizado</span></div>
+      <div class="t-req">Fuera del ciclo</div>
+      <div class="t-links">
+        <a class="pdf-link" href="https://drive.google.com/file/d/1q_PVgNjwwjRCn_dAjZW3P6V_NSCB6KR7/view?usp=sharing" target="_blank"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Z"/></svg>Ver PDF</a>
+      </div>
+    </div>
+
+    <div class="t-item">
+      <div class="t-dot done"></div>
+      <div class="t-header"><span class="t-date">26/02/2026</span><span class="t-title">Ácido Fólico</span><span class="t-status s-done">Realizado</span></div>
+      <div class="t-req">Tomar al mediodía</div>
+      <div class="t-obs">Lo vengo tomando desde el 26/2</div>
+    </div>
+
+    <div class="t-item">
+      <div class="t-dot done"></div>
+      <div class="t-header"><span class="t-date">25/06/2025</span><span class="t-title">Análisis de Sangre 2025</span><span class="t-status s-done">Realizado</span></div>
+      <div class="t-obs">Baja reserva ovárica (anti mülleriana)</div>
+      <div class="t-links">
+        <a class="pdf-link" href="https://drive.google.com/file/d/1Wnz6vsx_9fGQPtxImkGtvyAt5mIxSmkD/view?usp=sharing" target="_blank"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Z"/></svg>Ver PDF</a>
+        <a class="pdf-link" href="https://drive.google.com/file/d/1MusO3QO5kW-PfqI2zYI-cNtmYVTSQuV0/view?usp=sharing" target="_blank"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Z"/></svg>Ver PDF completo</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- ALAN -->
+<div class="panel" id="p-alan">
+<div class="section-card" style="border-color:rgba(167,139,250,0.25)">
+  <div class="sdiv" style="color:rgba(109,40,217,0.6)">Estudios de Alan · más reciente primero<div class="sdiv-line" style="background:linear-gradient(to right,rgba(167,139,250,0.4),transparent)"></div></div>
+  <div class="timeline">
+
+    <div class="t-item alan-item">
+      <div class="t-dot done"></div>
+      <div class="t-header"><span class="t-date">20/04/2026</span><span class="t-title">Cultivo Alan</span><span class="t-status s-done">Realizado</span></div>
+      <div class="t-req">Sin relaciones 72hs previas</div>
+      <div class="t-obs">Resultados el 29/4</div>
+    </div>
+
+    <div class="t-item alan-item">
+      <div class="t-dot done"></div>
+      <div class="t-header"><span class="t-date">20/04/2026</span><span class="t-title">Cariotipo Alan</span><span class="t-status s-done">Realizado</span></div>
+      <div class="t-obs">Resultado en 45 días hábiles</div>
+    </div>
+
+    <div class="t-item alan-item">
+      <div class="t-dot done"></div>
+      <div class="t-header"><span class="t-date">20/04/2026</span><span class="t-title">Análisis de Sangre</span><span class="t-status s-done">Realizado</span></div>
+      <div class="t-links">
+        <a class="pdf-link" href="https://drive.google.com/file/d/1nCYt84qmwkMbTgiE_NGo8A6le6Ef5vnW/view?usp=sharing" target="_blank"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Z"/></svg>Ver PDF</a>
+      </div>
+    </div>
+
+    <div class="t-item alan-item">
+      <div class="t-dot done"></div>
+      <div class="t-header"><span class="t-date">23/03/2026</span><span class="t-title">Espermograma II</span><span class="t-status s-done">Realizado</span></div>
+      <div class="t-obs">Bacteria detectada (tomamos antibiótico)</div>
+      <div class="t-links">
+        <a class="pdf-link" href="https://drive.google.com/file/d/1aPrtuHUyotpcJJohrzQniNM-8JeWdsv8/view?usp=sharing" target="_blank"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Z"/></svg>Ver PDF</a>
+      </div>
+    </div>
+
+    <div class="t-item alan-item">
+      <div class="t-dot done"></div>
+      <div class="t-header"><span class="t-date">17/03/2026</span><span class="t-title">Espermograma I</span><span class="t-status s-done">Realizado</span></div>
+      <div class="t-obs">Entregan una parte el 30/3 · requirió 2da tanda el lunes 24/3</div>
+      <div class="t-links">
+        <a class="pdf-link" href="https://drive.google.com/file/d/1aPrtuHUyotpcJJohrzQniNM-8JeWdsv8/view?usp=sharing" target="_blank"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Z"/></svg>Ver PDF</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- CICLOS -->
+<div class="panel" id="p-ciclos">
+<div class="section-card">
+  <div class="sdiv">Fechas de menstruación · más reciente primero<div class="sdiv-line"></div></div>
+  <div class="ciclos-grid">
+    <div class="ciclo-card"><div class="ciclo-date">16/04/2026</div><div class="ciclo-label">Ciclo más reciente</div><div class="ciclo-note">Búsqueda: Sáb 25/4</div></div>
+    <div class="ciclo-card"><div class="ciclo-date">19/03/2026</div><div class="ciclo-label">Ciclo anterior</div><div class="ciclo-note">Búsquedas: Vie 27/3 · Dom 29/3</div></div>
+    <div class="ciclo-card"><div class="ciclo-date">18/02/2026</div><div class="ciclo-label"></div></div>
+    <div class="ciclo-card"><div class="ciclo-date">26/12/2025</div><div class="ciclo-label"></div></div>
+    <div class="ciclo-card"><div class="ciclo-date">01/12/2025</div><div class="ciclo-label"></div></div>
+    <div class="ciclo-card"><div class="ciclo-date">04/11/2025</div><div class="ciclo-label"></div></div>
+    <div class="ciclo-card"><div class="ciclo-date">08/10/2025</div><div class="ciclo-label"></div></div>
+    <div class="ciclo-card"><div class="ciclo-date">12/09/2025</div><div class="ciclo-label"></div></div>
+    <div class="ciclo-card"><div class="ciclo-date">16/08/2025</div><div class="ciclo-label"></div></div>
+    <div class="ciclo-card"><div class="ciclo-date">18/07/2025</div><div class="ciclo-label"></div></div>
+    <div class="ciclo-card"><div class="ciclo-date">19/06/2025</div><div class="ciclo-label"></div></div>
+  </div>
+</div>
+</div>
+
+<!-- SUPLEMENTOS -->
+<div class="panel" id="p-suplementos">
+<div class="section-card">
+  <div class="sdiv">Suplementación activa<div class="sdiv-line"></div></div>
+  <div class="supgrid">
+    <div class="sup-card"><div class="sup-icon">💊</div><div class="sup-name">SO GUT</div><div class="sup-detail">Extracto seco de Polifenoles 240mg + Vitamina A 300mg + Vit B3 (Niacina) 8mg + Vit B7 (Biotina) 15mg</div></div>
+    <div class="sup-card"><div class="sup-icon">⚗️</div><div class="sup-name">NAD</div><div class="sup-detail">Nicotinamida Vit B3 · 250mg + Triptófano 100mg + Vit C 50mg + Coenzima Q10 25mg</div></div>
+    <div class="sup-card"><div class="sup-icon">🐟</div><div class="sup-name">Omega 3</div><div class="sup-detail">Suplemento de ácidos grasos omega 3</div></div>
+    <div class="sup-card"><div class="sup-icon">🌿</div><div class="sup-name">Ácido Fólico</div><div class="sup-detail">Tomar al mediodía · desde 26/02/2026</div></div>
+    <div class="sup-card" style="border-color:rgba(249,168,212,0.3)"><div class="sup-icon">💊</div><div class="sup-name">Octilonio Bromuro</div><div class="sup-detail">Remedio gastrointestinal · 1 comprimido de 40mg solo cuando lo necesite</div></div>
+  </div>
+</div>
+</div>
+
+<!-- OTRAS CONSULTAS -->
+<div class="panel" id="p-consultas">
+<div class="section-card">
+  <div class="sdiv">Consultas con otros especialistas<div class="sdiv-line"></div></div>
+  <div class="cons-item">
+    <div class="t-header">
+      <span class="t-date">13/03/2026</span>
+      <div><div class="cons-name">Gastroenteróloga</div><div class="cons-doc">Lucila Avnaim</div></div>
+      <span class="t-status s-done">Realizado</span>
+    </div>
+    <div class="cons-obs">Me pidió análisis de sangre para celiaquía y tiroides. Tengo <strong>colon irritable</strong> y me dio Octilonio Bromuro para situaciones de stress que afecten mi intestino.</div>
+    <div class="t-links" style="margin-top:8px">
+      <a class="pdf-link" href="https://drive.google.com/file/d/15ZV0k3IibswpTO2SJA6Uin8s4GS4_iOA/view?usp=sharing" target="_blank"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Z"/></svg>Ver PDF</a>
+    </div>
+  </div>
+  <div class="cons-item">
+    <div class="t-header">
+      <span class="t-date">25/03/2026</span>
+      <div><div class="cons-name">Odontóloga</div><div class="cons-doc">Agustina Lombardo</div></div>
+      <span class="t-status s-done">Realizado</span>
+    </div>
+    <div class="cons-obs">Me pidió una radiografía y me derivó a una periodoncista. Tengo 2 muelas con las encías sensibles e irritadas.</div>
+  </div>
+</div>
+</div>
+
+<div class="footer">
+  <strong>Proceso de Fertilidad · Maca Nieva</strong><br>
+  Seguimiento médico · Dra. Soledad Sempertegui · 2025–2026
+</div>
+
+</div>
+</div>
+
+<script>
+function sw(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('on'));
+  document.getElementById('p-'+id).classList.add('on');
+  btn.classList.add('on');
+}
+</script>
+</body>
+</html>
