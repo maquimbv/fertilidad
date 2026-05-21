@@ -70,11 +70,11 @@ body{font-family:'Manrope',sans-serif;background:#fdf8ff;color:var(--text);overf
 .t-dot.done{background:#c084fc;border-color:#c084fc}
 .t-dot.todo{background:#fff;border-color:#f9a8d4}
 .t-dot.mens{background:#f9a8d4;border-color:#ec4899}
-.t-header{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:4px}
-.t-date{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);flex-shrink:0;margin-top:2px}
-.t-title{font-size:14.5px;font-weight:700;color:var(--text);letter-spacing:-.02em;flex:1}
+.t-header{display:grid;grid-template-columns:auto 1fr auto;align-items:start;gap:6px;margin-bottom:4px}
+.t-date{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);white-space:nowrap;margin-top:2px}
+.t-title{font-size:14px;font-weight:700;color:var(--text);letter-spacing:-.02em;min-width:0;line-height:1.3}
 .t-item.menstrua .t-title{color:#9d174d}
-.t-status{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 9px;border-radius:100px;border:1px solid;flex-shrink:0}
+.t-status{display:inline-flex;align-items:center;gap:4px;font-size:9px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 9px;border-radius:100px;border:1px solid;white-space:nowrap;margin-top:2px}
 .s-done{background:rgba(110,231,183,0.15);color:#065f46;border-color:rgba(110,231,183,0.4)}
 .s-todo{background:rgba(249,168,212,0.15);color:#be185d;border-color:rgba(249,168,212,0.4)}
 .s-mens{background:rgba(249,168,212,0.2);color:#9d174d;border-color:rgba(249,168,212,0.5)}
@@ -145,9 +145,9 @@ body{font-family:'Manrope',sans-serif;background:#fdf8ff;color:var(--text);overf
     </div>
     <div>
       <div class="proxima-tag">Próxima consulta</div>
-      <div class="proxima-date">Lunes 27 de abril · 17:30 hs</div>
+      <div class="proxima-date">A definir</div>
       <div class="proxima-doc">Dra. Soledad Sempertegui</div>
-      <div class="proxima-detail">Ecografía para evaluar si estoy ovulando</div>
+      <div class="proxima-detail">Próxima consulta pendiente de fecha</div>
     </div>
   </div>
 </div></div>
@@ -178,7 +178,19 @@ body{font-family:'Manrope',sans-serif;background:#fdf8ff;color:var(--text);overf
   <div class="sdiv">Timeline de estudios · más reciente primero<div class="sdiv-line"></div></div>
   <div class="timeline">
 
-    <div class="t-item">
+    <div class="t-item menstrua">
+      <div class="t-dot mens"></div>
+      <div class="t-header"><span class="t-date">12/05/2026</span><span class="t-title">Menstruación</span><span class="t-status s-mens">Ciclo</span></div>
+    </div>
+
+        <div class="t-item">
+      <div class="t-dot done"></div>
+      <div class="t-header"><span class="t-date">27/04/2026</span><span class="t-title">Ecografía · Dra. Sempertegui</span><span class="t-status s-done">Realizado</span></div>
+      <div class="t-obs">Se detectó <strong>pólipo endometrial</strong>. Endometrio en buen estado según indicación de la Dra. Sempertegui.</div>
+      <div class="t-links"><a class="pdf-link" href="https://drive.google.com/file/d/1hJgpvekW8E0Oam4tivebX6sT8U1QG4Sz/view?usp=drive_link" target="_blank"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Z"/></svg>Ver informe</a></div>
+    </div>
+
+        <div class="t-item">
       <div class="t-dot done"></div>
       <div class="t-header"><span class="t-date">20/04/2026</span><span class="t-title">Cariotipo Maca</span><span class="t-status s-done">Realizado</span></div>
       <div class="t-obs">Resultado en 45 días hábiles</div>
@@ -186,7 +198,7 @@ body{font-family:'Manrope',sans-serif;background:#fdf8ff;color:var(--text);overf
 
     <div class="t-item">
       <div class="t-dot done"></div>
-      <div class="t-header"><span class="t-date">20/04/2026</span><span class="t-title">Análisis de Sangre — LH · FSH · Estradiol</span><span class="t-status s-done">Realizado</span></div>
+      <div class="t-header"><span class="t-date">20/04/2026</span><span class="t-title">Análisis de Sangre (LH · FSH · Estradiol)</span><span class="t-status s-done">Realizado</span></div>
       <div class="t-req">Sin requisitos</div>
       <div class="t-links">
         <a class="pdf-link" href="https://drive.google.com/file/d/15ZV0k3IibswpTO2SJA6Uin8s4GS4_iOA/view?usp=sharing" target="_blank"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Z"/></svg>Ver PDF</a>
@@ -292,7 +304,7 @@ body{font-family:'Manrope',sans-serif;background:#fdf8ff;color:var(--text);overf
       <div class="t-dot done"></div>
       <div class="t-header"><span class="t-date">20/04/2026</span><span class="t-title">Cultivo Alan</span><span class="t-status s-done">Realizado</span></div>
       <div class="t-req">Sin relaciones 72hs previas</div>
-      <div class="t-obs">Resultados el 29/4</div>
+      <div class="t-obs">Resultado: <strong style="color:#065f46">Negativo</strong> ✓</div>
     </div>
 
     <div class="t-item alan-item">
@@ -336,7 +348,8 @@ body{font-family:'Manrope',sans-serif;background:#fdf8ff;color:var(--text);overf
 <div class="section-card">
   <div class="sdiv">Fechas de menstruación · más reciente primero<div class="sdiv-line"></div></div>
   <div class="ciclos-grid">
-    <div class="ciclo-card"><div class="ciclo-date">16/04/2026</div><div class="ciclo-label">Ciclo más reciente</div><div class="ciclo-note">Búsqueda: Sáb 25/4</div></div>
+    <div class="ciclo-card"><div class="ciclo-date">12/05/2026</div><div class="ciclo-label">Ciclo más reciente</div></div>
+    <div class="ciclo-card"><div class="ciclo-date">16/04/2026</div><div class="ciclo-label">Ciclo anterior</div><div class="ciclo-note">Búsqueda: Sáb 25/4</div></div>
     <div class="ciclo-card"><div class="ciclo-date">19/03/2026</div><div class="ciclo-label">Ciclo anterior</div><div class="ciclo-note">Búsquedas: Vie 27/3 · Dom 29/3</div></div>
     <div class="ciclo-card"><div class="ciclo-date">18/02/2026</div><div class="ciclo-label"></div></div>
     <div class="ciclo-card"><div class="ciclo-date">26/12/2025</div><div class="ciclo-label"></div></div>
@@ -356,10 +369,15 @@ body{font-family:'Manrope',sans-serif;background:#fdf8ff;color:var(--text);overf
 <div class="section-card">
   <div class="sdiv">Suplementación activa<div class="sdiv-line"></div></div>
   <div class="supgrid">
-    <div class="sup-card"><div class="sup-icon">💊</div><div class="sup-name">SO GUT</div><div class="sup-detail">Extracto seco de Polifenoles 240mg + Vitamina A 300mg + Vit B3 (Niacina) 8mg + Vit B7 (Biotina) 15mg</div></div>
+    <div class="sup-card"><div class="sup-icon">💊</div><div class="sup-name">SO GUT <span style="display:inline-block;font-size:8px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 7px;border-radius:100px;background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5;vertical-align:middle;margin-left:4px">Discontinuado</span></div><div class="sup-detail">Extracto seco de Polifenoles 240mg + Vitamina A 300mg + Vit B3 (Niacina) 8mg + Vit B7 (Biotina) 15mg</div></div>
     <div class="sup-card"><div class="sup-icon">⚗️</div><div class="sup-name">NAD</div><div class="sup-detail">Nicotinamida Vit B3 · 250mg + Triptófano 100mg + Vit C 50mg + Coenzima Q10 25mg</div></div>
     <div class="sup-card"><div class="sup-icon">🐟</div><div class="sup-name">Omega 3</div><div class="sup-detail">Suplemento de ácidos grasos omega 3</div></div>
     <div class="sup-card"><div class="sup-icon">🌿</div><div class="sup-name">Ácido Fólico</div><div class="sup-detail">Tomar al mediodía · desde 26/02/2026</div></div>
+    <div class="sup-card">
+      <div class="sup-icon">⚡</div>
+      <div class="sup-name">Coenzima Q10</div>
+      <div class="sup-detail">Antioxidante celular · apoya la calidad ovocitaria</div>
+    </div>
     <div class="sup-card" style="border-color:rgba(249,168,212,0.3)"><div class="sup-icon">💊</div><div class="sup-name">Octilonio Bromuro</div><div class="sup-detail">Remedio gastrointestinal · 1 comprimido de 40mg solo cuando lo necesite</div></div>
   </div>
 </div>
